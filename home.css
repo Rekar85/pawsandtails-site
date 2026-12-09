@@ -128,7 +128,7 @@ h3 { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-h3)
 .toast { position: absolute; z-index: 3; right: -4%; bottom: 22%; display: flex; align-items: center; gap: 12px; padding: 12px 18px 12px 12px; background: var(--surface); border-radius: 22px; box-shadow: var(--shadow-float); }
 .toast strong { display: block; font-weight: 700; font-size: .98rem; }
 .toast small { display: block; color: var(--text-2); font-size: .84rem; }
-.hero-pup { position: absolute; z-index: 5; left: -14%; bottom: -15%; width: clamp(180px, 21.6vw, 300px); filter: drop-shadow(0 18px 24px rgba(40,30,80,.18)); }
+.hero-pup { position: absolute; z-index: 5; left: calc(-14% - 0.1039 * clamp(180px, 21.6vw, 300px)); bottom: calc(-15% - 0.0157 * clamp(180px, 21.6vw, 300px)); width: calc(1.2 * clamp(180px, 21.6vw, 300px)); filter: drop-shadow(0 18px 24px rgba(40,30,80,.18)); }
 
 /* 2. Statement */
 .statement { padding: clamp(80px, 12vw, 180px) 0; text-align: center; }
@@ -212,7 +212,7 @@ h3 { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-h3)
   .hero-visual { min-height: 560px; margin-top: 10px; }
   .hero .share-card { left: 0; top: 4%; width: 230px; padding: 18px; }
   .toast { right: 0; bottom: 14%; }
-  .hero-pup { left: -6%; bottom: -8%; }
+  .hero-pup { left: calc(-6% - 0.1039 * clamp(180px, 21.6vw, 300px)); bottom: calc(-8% - 0.0157 * clamp(180px, 21.6vw, 300px)); }
   .chapter-inner { grid-template-columns: minmax(0, 1fr); }
   .chapter-copy { position: static; }
   .platform-grid { grid-template-columns: minmax(0, 1fr); }
@@ -226,7 +226,7 @@ h3 { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-h3)
   .hero .share-card .share-card-paw { width: 36px; height: 36px; margin-bottom: 6px; }
   .toast { right: -2%; padding: 10px 14px 10px 10px; }
   .toast .bubble { width: 40px; height: 40px; }
-  .hero-pup { width: 168px; left: -8%; }
+  .hero-pup { width: 201.6px; left: calc(-8% - 17.45px); bottom: calc(-8% - 2.64px); }
   .btn-large { width: 100%; }
   .store-row { flex-direction: column; align-items: stretch; }
   .store-row .btn { justify-content: space-between; padding-inline: 20px; }
@@ -243,6 +243,13 @@ h3 { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-h3)
    so the 144 x 32 logo fits next to it without the page getting wider than the screen. */
 @media (max-width: 359.98px) {
   .header-inner .btn { padding-inline: 10px; font-size: .8125rem; }
+}
+
+/* r4 preview: Winston is drawn 1.2x larger, scaled about the bottom-centre of his visible drawing
+   so his paws stay on the same ground line. 320-wide phones: also 12 px left, so his tall ears
+   overlap the floating reminder card less than the old golden puppy did. */
+@media (max-width: 359.98px) {
+  .hero-pup { left: calc(-8% - 29.45px); }
 }
 
 /* ===== Motion: progressive enhancement only. Content is fully visible without it. ===== */
