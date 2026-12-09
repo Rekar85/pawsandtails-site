@@ -97,7 +97,15 @@ h3 { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-h3)
 .site-header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--canvas) 82%, transparent); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
 .wordmark { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--navy); font: 700 1.1rem/1 var(--font-round); }
-.lockup { width: 230px; height: auto; margin-left: -18px; }
+/* L3 logo swap (preview): official horizontal lockup from design/logo-kit/logo-horizontal.svg.
+   36 px high (162 wide) from 768 up, 32 px high (144 wide) below 768. The SVG has no built-in
+   padding, so margin-left is 0 and the logo lines up with the content column. */
+/* Don't let the flex row squeeze the logo below its set size on narrow screens. */
+.header-inner .wordmark, .header-inner .lockup { flex-shrink: 0; }
+.lockup { width: 162px; height: auto; margin-left: 0; }
+@media (max-width: 767.98px) {
+  .lockup { width: 144px; }
+}
 
 /* 1. Hero */
 .hero { position: relative; padding: clamp(28px, 5vw, 72px) 0 clamp(64px, 8vw, 120px); }
@@ -223,13 +231,18 @@ h3 { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-h3)
   .store-row { flex-direction: column; align-items: stretch; }
   .store-row .btn { justify-content: space-between; padding-inline: 20px; }
   .header-inner .btn { min-height: 40px; padding: 8px 16px; font-size: .9rem; white-space: nowrap; }
-  .lockup { width: 170px; }
   .phone { justify-self: end; margin-right: 4%; }
   .hero .share-card { top: 0; left: 0; z-index: 3; rotate: -8deg; width: 180px; }
   .ui-stack .ui-card:nth-child(2), .ui-stack .ui-card:nth-child(3) { margin: 0; }
   .ui-float { margin-left: 10%; }
   .share-card-lg { width: 92%; padding: 22px; }
   .share-card-lg .share-card-title { font-size: 1.9rem; }
+}
+
+/* 320-wide phones: trim the header button (side padding 16 -> 10 px, label 14.4 -> 13 px)
+   so the 144 x 32 logo fits next to it without the page getting wider than the screen. */
+@media (max-width: 359.98px) {
+  .header-inner .btn { padding-inline: 10px; font-size: .8125rem; }
 }
 
 /* ===== Motion: progressive enhancement only. Content is fully visible without it. ===== */

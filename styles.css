@@ -51,7 +51,13 @@ a:hover { text-decoration-thickness: 2px; }
 .site-header { padding: var(--pt-spacing-sm) 0; }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--pt-spacing-md); }
 .wordmark { display: inline-flex; align-items: center; gap: var(--pt-spacing-xs); text-decoration: none; color: var(--pt-color-text-primary); font-family: var(--font-heading); font-weight: 700; }
-.lockup { width: 210px; height: auto; margin-left: -20px; } /* lockup PNG carries ~20px built-in padding */
+/* L3 logo swap (preview): official side-by-side lockup (design/logo-kit/logo-horizontal.svg),
+   36 px high (162 wide) from 768 up, 32 px high (144 wide) below 768. The SVG has no built-in padding, so margin-left is 0. */
+.header-inner .wordmark, .header-inner .lockup { flex-shrink: 0; }
+.lockup { width: 162px; height: auto; margin-left: 0; }
+@media (max-width: 767.98px) {
+  .lockup { width: 144px; }
+}
 
 /* Buttons (Label/Button 16/20 SemiBold; pills) */
 .btn {
