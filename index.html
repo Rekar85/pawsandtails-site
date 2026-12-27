@@ -6,7 +6,7 @@
 <title>Paws and Tails: pet care reminders and records</title>
 <meta name="description" content="Recurring care reminders, vaccine dates, vet documents and a quick symptom log for every cat and dog, with a read-only summary to share with any vet or sitter. Free, with no ads or trackers.">
 <link rel="canonical" href="https://pawsandtails.app/">
-<meta name="theme-color" content="#F7F5FD">
+<meta name="theme-color" content="#F7F9FC">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Paws and Tails">
 <meta property="og:title" content="Paws and Tails: pet care reminders and records">
@@ -24,259 +24,281 @@
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/quicksand-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/home.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
-<!-- Shared icon sprite (decorative; every use is aria-hidden) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
-  <symbol id="i-syringe" viewBox="0 0 24 24"><path d="M18 3l3 3M19.5 4.5 16 8"/><path d="M11 6l7 7"/><path d="M17 12l-7.5 7.5H5.5V15.5L13 8"/><path d="M5.5 19.5 3 22"/><path d="M9 12.5l1.5 1.5M11.5 10l1.5 1.5"/></symbol>
-  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></symbol>
-  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></symbol>
-  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="17.5" cy="6" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="M8.7 10.8l6.6-3.6M8.7 13.2l6.6 3.6"/></symbol>
-  <symbol id="i-pets" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.8 14.2c2.4-.3 4.3 1.2 4.7 4.3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-10z"/><path d="M14 3.5v5h5"/></symbol>
   <symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.6L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.6L20 16"/><path d="M20 20.5V16h-4.5"/></symbol>
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4.5 19.5h15"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5 19 6v5.5c0 4.3-2.9 7.6-7 9-4.1-1.4-7-4.7-7-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
-  <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-10z"/><path d="M14 3.5v5h5"/><path d="M9 13h6M9 16.5h4"/></symbol>
-  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5a2 2 0 0 1 2-2h2l1.5-2h5l1.5 2h2a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="3.2"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></symbol>
-  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.2-3.6-8.5S9.6 5.9 12 3.5z"/></symbol>
 </svg>
 
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="wordmark" href="/"><img class="lockup" src="/assets/logo-horizontal.svg" width="162" height="36" alt="Paws and Tails, home"></a>
-    <a class="btn btn-primary btn-small" href="https://paws-and-tails.expo.app">Open the web app</a>
+    <a class="btn btn-primary btn-small" href="https://paws-and-tails.expo.app">Open the web app<span class="desk-arrow" aria-hidden="true"><svg class="ico"><use href="#i-arrow"/></svg></span></a>
   </div>
 </header>
 
 <main id="main">
 
-  <!-- 1. HERO -->
+  <!-- HERO -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero-inner">
       <div class="hero-copy">
-        <p class="eyebrow rise" style="--d:0"><span class="dot dot-mint" aria-hidden="true"></span>Now in beta · free</p>
-        <h1 id="hero-title" class="display rise" style="--d:1">Never miss a dose or a deadline.</h1>
-        <p class="lead rise" style="--d:2">Reminders, vaccines, vet documents and a quick symptom log for every cat and dog. Ready to share with any vet, sitter or co-owner.</p>
-        <div class="cta-row rise" style="--d:3">
+        <div class="hero-top">
+          <p class="beta-pill"><span class="dot" aria-hidden="true"></span>Now in beta · free</p>
+          <img class="hero-pup-mobile" src="/assets/v2/puppy-winston-480.webp" width="480" height="480" alt="" decoding="async">
+        </div>
+        <h1 id="hero-title" class="display">Never miss a dose<br class="br-desk"> or a deadline.</h1>
+        <p class="lead">Reminders, vaccines, weight, symptoms and vet documents for every cat and dog. Ready to share with any vet, sitter or co-owner.</p>
+        <div class="cta-row">
           <a class="btn btn-primary btn-large" href="https://paws-and-tails.expo.app">Open the web app<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
-        <div class="store-row rise" style="--d:4">
-          <!-- STORE BUTTONS: neutral text buttons, not official badges. Swap in official Apple/Google badge artwork once the listings exist.
-               To hide a store button entirely, add the class "is-hidden". -->
-          <span class="btn btn-soon store-ios" aria-disabled="true">App Store <small>Coming soon</small></span>
-          <span class="btn btn-soon store-android" aria-disabled="true">Google Play <small>Coming soon</small></span>
+        <div class="store-row">
+          <!-- STORE BUTTONS: neutral text buttons, not official badges. Not links: the listings are not live yet. -->
+          <span class="btn btn-soon store-ios" aria-disabled="true"><svg class="ico ico-phone" aria-hidden="true"><use href="#i-phone"/></svg>App Store <small>Coming soon</small></span>
+          <span class="btn btn-soon store-android" aria-disabled="true"><svg class="ico ico-phone" aria-hidden="true"><use href="#i-phone"/></svg>Google Play <small>Coming soon</small></span>
         </div>
-        <p class="hint rise" style="--d:5">Free. No ads, no trackers.</p>
+        <div class="hint-row">
+          <img class="hero-pup-desk" src="/assets/v2/puppy-winston-480.webp" srcset="/assets/v2/puppy-winston-480.webp 480w, /assets/v2/puppy-winston-800.webp 800w" sizes="44px" width="480" height="480" alt="" decoding="async">
+          <p class="hint">Free. No ads, no trackers.</p>
+        </div>
       </div>
 
-      <div class="hero-visual" aria-hidden="false">
-        <div class="hero-blob" aria-hidden="true"></div>
-        <div class="share-card float-a" aria-hidden="true">
-          <span class="share-card-paw"><img src="/assets/paw.svg" width="28" height="28" alt=""></span>
-          <span class="share-card-title">Winston</span>
-          <span class="share-card-sub">Read-only summary</span>
-          <span class="share-card-chip"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg>Link on · expires in 7 days</span>
+      <div class="overview" role="img" aria-label="Paws and Tails Overview for Winston: Care Score, weight trend, a flea and tick treatment due today, and symptoms and vet notes.">
+        <div class="ov-bar" aria-hidden="true">
+          <span class="ov-dots"><i></i><i></i><i></i></span>
+          <span class="ov-title">Overview · Winston</span>
+          <span class="ov-share">Share</span>
         </div>
-        <figure class="phone">
-          <img src="/assets/home-mobile.webp" width="390" height="844" fetchpriority="high" alt="Paws and Tails home screen for a dog called Winston: an overdue DHPP booster and deworming under Needs Attention, a flea and tick treatment and a symptom note under Today.">
-        </figure>
-        <div class="toast float-b" aria-hidden="true">
-          <span class="bubble bubble-pink"><svg class="ico"><use href="#i-bell"/></svg></span>
-          <span><strong>Flea/tick treatment</strong><small>Today, 19:00 · Winston</small></span>
+        <div class="ov-grid" aria-hidden="true">
+          <div class="ov-card ov-pet">
+            <img class="avatar avatar-lg" src="/assets/spark/winston-face-192.webp" srcset="/assets/spark/winston-face-96.webp 96w, /assets/spark/winston-face-192.webp 192w" sizes="64px" width="192" height="192" alt="">
+            <span><strong>Winston</strong><small>Dog</small></span>
+          </div>
+          <div class="ov-card ov-score">
+            <div class="ov-score-top"><strong>Care Score</strong><b>75%</b></div>
+            <div class="score-bar"><i class="seg-green"></i><i class="seg-blue"></i></div>
+            <div class="score-legend"><span>0 Overdue</span><span>1 Upcoming</span><span>3 Done</span></div>
+          </div>
+          <div class="ov-card ov-weight">
+            <div class="ov-row"><strong>Weight</strong><span class="delta">+0.4 kg</span><span class="pill-action">+ Log weight</span></div>
+            <p class="big-weight">21.0 kg</p>
+            <svg class="chart chart-sm" viewBox="0 0 300 92" >
+              <text x="0" y="16">21.5</text>
+              <text x="0" y="66">20.0</text>
+              <line x1="34" y1="12" x2="296" y2="12" class="grid"/>
+              <line x1="34" y1="62" x2="296" y2="62" class="grid"/>
+              <polyline points="46,52 92,40 138,34 184,46 230,32 286,32" class="trend"/>
+              <circle cx="46" cy="52" r="4" class="pt"/><circle cx="92" cy="40" r="4" class="pt"/><circle cx="138" cy="34" r="4" class="pt"/><circle cx="184" cy="46" r="4" class="pt"/><circle cx="230" cy="32" r="4" class="pt"/>
+              <circle cx="286" cy="32" r="5.5" class="pt-end"/>
+              <text x="40" y="88">Jul</text>
+              <text x="276" y="88">Dec</text>
+            </svg>
+          </div>
+          <div class="ov-card ov-needs">
+            <div class="ov-row"><strong>Needs attention</strong><span class="pill-action">+ Reminder</span></div>
+            <div class="rem rem-today">
+              <span><strong>Flea/tick treatment</strong><small>Today, 19:00 · Winston</small></span>
+              <em>Done</em>
+            </div>
+          </div>
+          <div class="ov-card ov-symptoms">
+            <span><strong>Symptoms &amp; vet notes</strong> <small>No notes yet</small></span>
+            <span class="pill-action">+ Log note</span>
+          </div>
         </div>
-        <img class="hero-pup float-c" src="/assets/v2/puppy-winston-480.webp" srcset="/assets/v2/puppy-winston-480.webp 480w, /assets/v2/puppy-winston-800.webp 800w" sizes="(min-width: 900px) 360px, 202px" width="480" height="480" alt="" decoding="async">
       </div>
     </div>
   </section>
 
-  <!-- 2. STATEMENT -->
-  <section class="statement" aria-labelledby="statement-title">
+  <!-- WHY -->
+  <section class="why" aria-labelledby="statement-title">
     <div class="wrap">
-      <div class="orbs" aria-hidden="true">
-        <span class="orb orb-pink"><svg class="ico"><use href="#i-bell"/></svg></span>
-        <span class="orb orb-mint"><svg class="ico"><use href="#i-syringe"/></svg></span>
-        <span class="orb orb-lav"><svg class="ico"><use href="#i-folder"/></svg></span>
-      </div>
-      <h2 id="statement-title" class="visually-hidden">Why Paws and Tails</h2>
-      <p class="statement-text"><span class="w">Built</span> <span class="w">for</span> <span class="w">real</span> <span class="w">pet</span> <span class="w">life:</span> <span class="w">more</span> <span class="w">than</span> <span class="w">one</span> <span class="w">pet,</span> <span class="w">more</span> <span class="w">than</span> <span class="w">one</span> <span class="w">clinic,</span> <span class="w">a</span> <span class="w">sitter</span> <span class="w">while</span> <span class="w">you're</span> <span class="w">away.</span> <span class="w accent">It's</span> <span class="w accent">the</span> <span class="w accent">record</span> <span class="w accent">you</span> <span class="w accent">own.</span></p>
-    </div>
-  </section>
-
-  <!-- 3. KINETIC BAND (decorative) -->
-  <div class="band" aria-hidden="true">
-    <p class="band-row band-l">Remind <i class="bd bd-pink"></i> Record <i class="bd bd-mint"></i> Share <i class="bd bd-lav"></i> Remind <i class="bd bd-pink"></i> Record <i class="bd bd-mint"></i></p>
-    <p class="band-row band-r">Cats <i class="bd bd-amber"></i> Dogs <i class="bd bd-pink"></i> Every pet <i class="bd bd-mint"></i> Cats <i class="bd bd-amber"></i> Dogs <i class="bd bd-pink"></i></p>
-  </div>
-
-  <!-- 4. CHAPTERS -->
-  <section class="chapter ch-lav" aria-labelledby="ch1-title">
-    <div class="wrap chapter-inner">
-      <div class="chapter-copy">
-        <p class="eyebrow">01 · Remember</p>
-        <h2 id="ch1-title" class="h2">Set it once.<br> We'll remember.</h2>
-        <ul class="feature-list">
-          <li>
-            <span class="bubble bubble-lav"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg></span>
-            <div><h3>Recurring care reminders</h3><p>Flea and tick, deworming, meds and boosters. Get a push notification on the day, and a day, three days or a week before if you like. Mark it done and the next one is scheduled.</p></div>
-          </li>
-          <li>
-            <span class="bubble bubble-lav"><svg class="ico" aria-hidden="true"><use href="#i-pets"/></svg></span>
-            <div><h3>Every pet, one app</h3><p>Add all your dogs and cats, each with their own profile, reminders and records. Switch between them in a tap.</p></div>
-          </li>
-        </ul>
-      </div>
-      <div class="chapter-visual">
-        <img class="ch-art reveal" src="/assets/v2/cat-480.webp" srcset="/assets/v2/cat-480.webp 480w, /assets/v2/cat-800.webp 800w" sizes="(min-width: 900px) 420px, 70vw" width="480" height="480" alt="" loading="lazy" decoding="async">
-        <div class="ui-stack" aria-hidden="true">
-          <div class="ui-card ui-overdue reveal">
-            <span class="bubble bubble-pink"><svg class="ico"><use href="#i-bell"/></svg></span>
-            <span class="ui-body"><strong>Deworming</strong><small>Was due 18 Oct · every 2 months</small><em class="chip chip-overdue">Overdue</em></span>
-            <span class="ui-tick"><svg class="ico"><use href="#i-check"/></svg></span>
-          </div>
-          <div class="ui-card reveal">
-            <span class="bubble bubble-lav"><svg class="ico"><use href="#i-bell"/></svg></span>
-            <span class="ui-body"><strong>Flea/tick treatment</strong><small>Today, 19:00 · monthly</small></span>
-            <span class="ui-tick"><svg class="ico"><use href="#i-check"/></svg></span>
-          </div>
-          <div class="ui-card ui-soon reveal">
-            <span class="bubble bubble-amber"><svg class="ico"><use href="#i-syringe"/></svg></span>
-            <span class="ui-body"><strong>Rabies</strong><small>Next dose in 12 days</small><em class="chip chip-soon">Due soon</em></span>
-          </div>
+      <div class="why-card">
+        <div class="why-copy">
+          <h2 id="statement-title" class="h2-sm">Why Paws and Tails</h2>
+          <p>Built for real pet life: more than one pet, more than one clinic, a sitter while you're away. It's the record you own.</p>
+          <ul class="chips"><li>Cats</li><li>Dogs</li><li>Every pet</li></ul>
+        </div>
+        <div class="why-art" aria-hidden="true">
+          <img src="/assets/v2/cat-480.webp" srcset="/assets/v2/cat-480.webp 480w, /assets/v2/cat-800.webp 800w" sizes="(min-width: 900px) 120px, 110px" width="480" height="480" alt="" loading="lazy" decoding="async">
+          <img src="/assets/v2/friends-480.webp" srcset="/assets/v2/friends-480.webp 480w, /assets/v2/friends-800.webp 800w" sizes="(min-width: 900px) 170px, 150px" width="480" height="480" alt="" loading="lazy" decoding="async">
         </div>
       </div>
     </div>
   </section>
 
-  <section class="chapter ch-mint" aria-labelledby="ch2-title">
-    <div class="wrap chapter-inner">
-      <div class="chapter-copy">
-        <p class="eyebrow">02 · Record</p>
-        <h2 id="ch2-title" class="h2">Every vaccine, file and symptom. Found in seconds.</h2>
-        <ul class="feature-list">
-          <li>
-            <span class="bubble bubble-mint"><svg class="ico" aria-hidden="true"><use href="#i-syringe"/></svg></span>
-            <div><h3>Vaccination log</h3><p>Record the date given and the next dose, with a photo of the vaccine sticker. See what's coming up, which helps when you're planning a trip.</p></div>
-          </li>
-          <li>
-            <span class="bubble bubble-mint"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg></span>
-            <div><h3>Documents in one place</h3><p>Keep lab results, prescriptions and visit reports as PDFs or images, from your camera, photos or files.</p></div>
-          </li>
-          <li>
-            <span class="bubble bubble-mint"><svg class="ico" aria-hidden="true"><use href="#i-pulse"/></svg></span>
-            <div><h3>Quick symptom log</h3><p>Note what you noticed in a couple of taps, with the time added for you and an optional photo. Show your vet a clear timeline. It records, it doesn't diagnose.</p></div>
-          </li>
-        </ul>
-      </div>
-      <div class="chapter-visual">
-        <img class="ch-art reveal" src="/assets/v2/records-480.webp" srcset="/assets/v2/records-480.webp 480w, /assets/v2/records-800.webp 800w" sizes="(min-width: 900px) 420px, 70vw" width="480" height="480" alt="" loading="lazy" decoding="async">
-        <div class="ui-stack" aria-hidden="true">
-          <div class="ui-card reveal">
-            <span class="bubble bubble-mint"><svg class="ico"><use href="#i-syringe"/></svg></span>
-            <span class="ui-body"><strong>Rabies</strong><small>Given 17 Nov 2025 · next 17 Nov 2026</small><em class="chip chip-valid"><svg class="ico"><use href="#i-camera"/></svg>Sticker photo</em></span>
-          </div>
-          <div class="ui-card reveal">
-            <span class="bubble bubble-lav"><svg class="ico"><use href="#i-pdf"/></svg></span>
-            <span class="ui-body"><strong>Blood panel results</strong><small>Lab result · PDF</small></span>
-          </div>
-          <div class="ui-card reveal">
-            <span class="bubble bubble-pink"><svg class="ico"><use href="#i-pulse"/></svg></span>
-            <span class="ui-body"><strong>Vomiting</strong><small>Today, 08:12 (auto) · photo added</small></span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="chapter ch-pink" aria-labelledby="ch3-title">
-    <div class="wrap chapter-inner">
-      <div class="chapter-copy">
-        <p class="eyebrow">03 · Share</p>
-        <h2 id="ch3-title" class="h2">Hand over a summary, not a shoebox.</h2>
-        <ul class="feature-list">
-          <li>
-            <span class="bubble bubble-pink"><svg class="ico" aria-hidden="true"><use href="#i-share"/></svg></span>
-            <div><h3>A read-only link you control</h3><p>Send vets, sitters and co-owners a link to one pet's summary. Choose what it shows, turn it off any time, and it expires on its own. They can view it, not edit it, and don't need an account.</p></div>
-          </li>
-          <li>
-            <span class="bubble bubble-pink"><svg class="ico" aria-hidden="true"><use href="#i-pdf"/></svg></span>
-            <div><h3>A one-page PDF</h3><p>Prefer a file? Make a PDF summary and send it yourself, or print it for the waiting room.</p></div>
-          </li>
-        </ul>
-      </div>
-      <div class="chapter-visual">
-        <div class="share-card share-card-lg reveal" aria-hidden="true">
-          <span class="share-card-paw"><img src="/assets/paw.svg" width="28" height="28" alt=""></span>
-          <span class="share-card-title">Winston</span>
-          <span class="share-card-sub">Read-only summary · for the sitter</span>
-          <span class="share-sections"><i>Profile</i><i>Vaccinations</i><i>Reminders</i><i>Documents</i></span>
-          <span class="share-card-chip"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg>Link on · expires in 7 days</span>
-        </div>
-        <div class="ui-card ui-float reveal" aria-hidden="true">
-          <span class="bubble bubble-lav"><svg class="ico"><use href="#i-pdf"/></svg></span>
-          <span class="ui-body"><strong>Winston-summary.pdf</strong><small>One page · ready to send</small></span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="chapter ch-amber" aria-labelledby="ch4-title">
-    <div class="wrap chapter-inner">
-      <div class="chapter-copy">
-        <p class="eyebrow">04 · Yours</p>
-        <h2 id="ch4-title" class="h2">Works offline. Syncs everywhere. Stays yours.</h2>
-        <ul class="feature-list">
-          <li>
-            <span class="bubble bubble-amber"><svg class="ico" aria-hidden="true"><use href="#i-sync"/></svg></span>
-            <div><h3>Offline first, in sync</h3><p>Add a reminder in a basement clinic with no signal. Your pets and records sync across your devices when you're back online.</p></div>
-          </li>
-          <li>
-            <span class="bubble bubble-amber"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg></span>
-            <div><h3>Take it with you, or leave</h3><p>Download all your data whenever you want. Delete your account at any time.</p></div>
-          </li>
-          <li>
-            <span class="bubble bubble-amber"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></span>
-            <div><h3>No ads, no trackers</h3><p>We don't sell your data or show ads, and there's no analytics or advertising tracking in the app.</p></div>
-          </li>
-        </ul>
-      </div>
-      <div class="chapter-visual">
-        <img class="ch-art ch-art-xl reveal" src="/assets/v2/friends-480.webp" srcset="/assets/v2/friends-480.webp 480w, /assets/v2/friends-800.webp 800w" sizes="(min-width: 900px) 520px, 80vw" width="480" height="480" alt="" loading="lazy" decoding="async">
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. PLATFORMS -->
-  <section class="platforms" aria-labelledby="platforms-title">
+  <!-- 01 REMEMBER -->
+  <section class="remember" aria-labelledby="ch1-title">
     <div class="wrap">
-      <h2 id="platforms-title" class="h2 center">One account. Every screen.</h2>
-      <p class="section-lead center">Your pets and records stay in sync across all of them.</p>
-      <ul class="platform-grid">
-        <li class="platform reveal"><span class="pf-name">Web</span><span class="chip chip-valid">Available now</span></li>
-        <li class="platform reveal"><span class="pf-name">Android</span><span class="chip chip-lav">Coming soon</span></li>
-        <li class="platform reveal"><span class="pf-name">iPhone</span><span class="chip chip-lav">Coming soon</span></li>
-      </ul>
+      <div class="panel remember-panel">
+        <div class="remember-copy">
+          <p class="eyebrow">01 · Remember</p>
+          <h2 id="ch1-title" class="h2">Set it once. We'll remember.</h2>
+          <h3>Recurring care reminders</h3>
+          <p class="body">Flea and tick, deworming, meds and boosters. Get a push notification on the day, and a day, three days or a week before if you like. Mark it done and the next one is scheduled.</p>
+          <h3 class="h3-gap">Every pet, one app</h3>
+          <p class="body">Add all your dogs and cats, each with their own profile, reminders and records. Switch between them in a tap.</p>
+        </div>
+        <div class="remember-visual" aria-hidden="true">
+          <div class="switcher">
+            <span class="pet-pill is-active"><img class="avatar avatar-xs" src="/assets/spark/winston-face-96.webp" width="96" height="96" alt="">Winston</span>
+            <span class="pet-pill"><img class="avatar avatar-xs" src="/assets/spark/cleo-face-64.webp" width="64" height="64" alt="">Cleo</span>
+          </div>
+          <div class="rem rem-overdue"><span><strong>Deworming</strong><small>Was due 18 Oct · every 2 months</small></span><em>Overdue</em></div>
+          <div class="rem rem-today"><span><strong>Flea/tick treatment</strong><small>Today, 19:00 · monthly</small></span><em>Today</em></div>
+          <div class="rem rem-soon"><span><strong>Rabies</strong><small>Next dose in 12 days</small></span><em>Due soon</em></div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- 6. FINAL CTA -->
-  <section class="final" aria-labelledby="final-title">
-    <div class="wrap final-inner">
-      <h2 id="final-title" class="display display-md">Start with one pet. It takes a minute.</h2>
-      <p class="lead">Paws and Tails is free while we're in beta. Things may change as we learn from early users, and we'd love to hear what works for you.</p>
-      <div class="cta-row center-row">
-        <a class="btn btn-primary btn-large" href="https://paws-and-tails.expo.app">Open the web app<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="btn btn-secondary btn-large" href="mailto:hi@pawsandtails.app">Send feedback</a>
+  <!-- 02 RECORD -->
+  <section class="record" aria-labelledby="ch2-title">
+    <div class="wrap">
+      <p class="eyebrow">02 · Record</p>
+      <h2 id="ch2-title" class="h2">Every vaccine, file and symptom. Found in seconds.</h2>
+      <div class="record-grid">
+        <article class="card feature">
+          <h3>Vaccination log</h3>
+          <p class="body">Record the date given and the next dose, with a photo of the vaccine sticker. See what's coming up, which helps when you're planning a trip.</p>
+          <div class="inset" aria-hidden="true">
+            <span><strong>Rabies</strong><small>Given 17 Nov 2025 · next 17 Nov 2026</small></span>
+            <em class="tag tag-green">Sticker photo</em>
+          </div>
+        </article>
+        <article class="card feature feature-art">
+          <img class="card-art" src="/assets/v2/records-480.webp" srcset="/assets/v2/records-480.webp 480w, /assets/v2/records-800.webp 800w" sizes="72px" width="480" height="480" alt="" loading="lazy" decoding="async">
+          <h3>Documents in one place</h3>
+          <p class="body">Keep lab results, prescriptions and visit reports as PDFs or images, from your camera, photos or files.</p>
+          <div class="inset" aria-hidden="true">
+            <span><strong>Blood panel results</strong><small>Lab result · PDF</small></span>
+            <svg class="ico ico-blue" aria-hidden="true"><use href="#i-doc"/></svg>
+          </div>
+        </article>
+        <article class="card feature">
+          <h3>Quick symptom log</h3>
+          <p class="body">Note what you noticed in a couple of taps, with the time added for you and an optional photo. Show your vet a clear timeline. It records, it doesn't diagnose.</p>
+          <div class="inset" aria-hidden="true">
+            <span><strong>Vomiting</strong><small>Today, 08:12 (auto) · photo added</small></span>
+            <em class="time">08:12</em>
+          </div>
+        </article>
+        <article class="card feature">
+          <h3>Weight tracking</h3>
+          <p class="body">Log each weight in kg with the date and an optional note. See how it changes on a trend chart, and add the weight history to the summary you share with your vet.</p>
+          <div class="inset inset-chart" aria-hidden="true">
+            <div class="chart-head"><b>21.0 kg</b><span class="delta">+0.4 kg · 6 mo</span><span class="who">Winston</span></div>
+            <svg class="chart" viewBox="0 0 520 120">
+              <text x="0" y="22">21.5</text>
+              <text x="0" y="86">20.0</text>
+              <line x1="40" y1="16" x2="512" y2="16" class="grid"/>
+              <line x1="40" y1="80" x2="512" y2="80" class="grid"/>
+              <polygon points="54,66 142,50 232,42 322,58 412,40 500,40 500,80 54,80" class="trend-fill"/>
+              <polyline points="54,66 142,50 232,42 322,58 412,40 500,40" class="trend"/>
+              <circle cx="54" cy="66" r="4.5" class="pt"/><circle cx="142" cy="50" r="4.5" class="pt"/><circle cx="232" cy="42" r="4.5" class="pt"/><circle cx="322" cy="58" r="4.5" class="pt"/><circle cx="412" cy="40" r="4.5" class="pt"/>
+              <circle cx="500" cy="40" r="6" class="pt-end"/>
+              <text x="46" y="112">Jul</text>
+              <text x="486" y="112">Dec</text>
+            </svg>
+          </div>
+        </article>
       </div>
-      <div class="store-row center-row">
-        <span class="btn btn-soon store-ios" aria-disabled="true">App Store <small>Coming soon</small></span>
-        <span class="btn btn-soon store-android" aria-disabled="true">Google Play <small>Coming soon</small></span>
+    </div>
+  </section>
+
+  <!-- 03 SHARE -->
+  <section class="share" aria-labelledby="ch3-title">
+    <div class="wrap">
+      <div class="panel share-panel">
+        <div class="share-copy">
+          <p class="eyebrow">03 · Share</p>
+          <h2 id="ch3-title" class="h2">Hand over a summary,<br class="br-desk"> not a shoebox.</h2>
+          <h3>A read-only link you control</h3>
+          <p class="body">Send vets, sitters and co-owners a link to one pet's summary. Choose what it shows, turn it off any time, and it expires on its own. They can view it, not edit it, and don't need an account.</p>
+          <h3 class="h3-gap">A PDF summary</h3>
+          <p class="body">Prefer a file? Make a PDF summary and send it yourself, or print it for the waiting room.</p>
+        </div>
+        <div class="share-preview" aria-hidden="true">
+          <div class="share-head">
+            <span><strong>Winston</strong><small>Read-only summary · for the sitter</small></span>
+            <em class="tag tag-green"><span class="desk-only">Link on · expires in 7 days</span><span class="mob-only">Link on · 7 days</span></em>
+          </div>
+          <ul class="share-list">
+            <li><i class="box"></i>Profile</li>
+            <li><i class="box"></i>Vaccinations</li>
+            <li><i class="box"></i>Reminders</li>
+            <li><i class="box"></i>Weight history</li>
+            <li><i class="box"></i>Symptom timeline</li>
+            <li><i class="box"></i>Documents</li>
+          </ul>
+          <div class="pdf-row">
+            <i class="box box-empty desk-only"></i>
+            <span><strong>Winston-summary.pdf</strong><small>PDF · ready to send</small></span>
+            <em class="pdf-label">PDF</em>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 YOURS -->
+  <section class="yours" aria-labelledby="ch4-title">
+    <div class="wrap">
+      <p class="eyebrow">04 · Yours</p>
+      <h2 id="ch4-title" class="h2">Works offline. Syncs everywhere. Stays yours.</h2>
+      <div class="yours-grid">
+        <article class="card yours-card">
+          <span class="icon-tile" aria-hidden="true"><svg class="ico"><use href="#i-sync"/></svg></span>
+          <h3>Offline first, in sync</h3>
+          <p class="body">Add a reminder in a basement clinic with no signal. Your pets and records sync across your devices when you're back online.</p>
+        </article>
+        <article class="card yours-card">
+          <span class="icon-tile" aria-hidden="true"><svg class="ico"><use href="#i-download"/></svg></span>
+          <h3>Take it with you, or leave</h3>
+          <p class="body">Download all your data whenever you want. Delete your account at any time.</p>
+        </article>
+        <article class="card yours-card">
+          <span class="icon-tile icon-green" aria-hidden="true"><svg class="ico"><use href="#i-shield"/></svg></span>
+          <h3>No ads, no trackers</h3>
+          <p class="body">We don't sell your data or show ads, and there's no analytics or advertising tracking in the app.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLATFORMS + FINAL CTA -->
+  <section class="closing" aria-labelledby="platforms-title">
+    <div class="wrap closing-grid">
+      <div class="card platforms">
+        <h2 id="platforms-title" class="h2-sm">One account. Every screen.</h2>
+        <p class="body">Your pets and records stay in sync across all of them.</p>
+        <ul class="platform-list">
+          <li><span class="pf"><svg class="ico desk-only" aria-hidden="true"><use href="#i-globe"/></svg>Web</span><em class="tag tag-green">Available now</em></li>
+          <li><span class="pf"><svg class="ico desk-only" aria-hidden="true"><use href="#i-phone"/></svg>Android</span><em class="tag">Coming soon</em></li>
+          <li><span class="pf"><svg class="ico desk-only" aria-hidden="true"><use href="#i-phone"/></svg>iPhone</span><em class="tag">Coming soon</em></li>
+        </ul>
+      </div>
+      <div class="final-cta">
+        <h2 class="h2-sm">Start with one pet. It takes a minute.</h2>
+        <p class="lead">Paws and Tails is free while we're in beta. Things may change as we learn from early users, and we'd love to hear what works for you.</p>
+        <div class="cta-row">
+          <a class="btn btn-light btn-large" href="https://paws-and-tails.expo.app">Open the web app<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost btn-large" href="mailto:hi@pawsandtails.app">Send feedback</a>
+        </div>
+        <div class="store-row">
+          <span class="btn btn-soon-dark store-ios" aria-disabled="true">App Store <small>· Coming soon</small></span>
+          <span class="btn btn-soon-dark store-android" aria-disabled="true">Google Play <small>· Coming soon</small></span>
+        </div>
       </div>
     </div>
   </section>
@@ -284,28 +306,23 @@
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div>
-      <a class="wordmark wordmark-small" href="/">
-        <img class="paw" src="/assets/paw.svg" width="24" height="24" alt="">
-        <span>Paws and Tails</span>
-      </a>
-      <p class="publisher">Outbound Studios, Warsaw, Poland</p>
+    <div class="footer-brand">
+      <a class="wordmark" href="/"><img class="lockup lockup-footer" src="/assets/logo-horizontal.svg" width="126" height="28" alt="Paws and Tails, home"></a>
+      <!-- Never publish a home address or NIP here. -->
+      <p class="legal"><span class="legal-label">Service provider:</span> Outbound Studios, Warsaw, Poland · <a href="mailto:hi@pawsandtails.app">hi@pawsandtails.app</a></p>
     </div>
-    <nav aria-label="Footer">
-      <ul class="footer-links">
-        <li><a href="https://paws-and-tails.expo.app">Open the web app</a></li>
-        <li><a href="/privacy/">Privacy</a></li>
-        <li><a href="https://paws-and-tails.expo.app/delete-account">Delete account</a></li>
-        <li><a href="mailto:hi@pawsandtails.app">hi@pawsandtails.app</a></li>
-      </ul>
-    </nav>
+    <div class="footer-side">
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="https://paws-and-tails.expo.app">Open the web app</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="https://paws-and-tails.expo.app/delete-account">Delete account</a></li>
+          <li class="footer-mail"><a href="mailto:hi@pawsandtails.app">hi@pawsandtails.app</a></li>
+        </ul>
+      </nav>
+      <p class="legal copyright">© 2026 Outbound Studios. No cookies, no trackers.</p>
+    </div>
   </div>
-  <div class="wrap legal" id="imprint">
-    <!-- Never publish a home address or NIP here. -->
-    <p><span class="legal-label">Service provider:</span> Outbound Studios, Warsaw, Poland · <a href="mailto:hi@pawsandtails.app">hi@pawsandtails.app</a></p>
-    <p>© 2026 Outbound Studios. No cookies, no trackers.</p>
-  </div>
-  <p class="giant-mark" aria-hidden="true">Paws and Tails</p>
 </footer>
 </body>
 </html>
