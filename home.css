@@ -414,3 +414,46 @@ section { scroll-margin-top: 24px; }
   .final-cta .store-row .btn { font-size: .9375rem; padding-left: 12px; padding-right: 12px; white-space: nowrap; }
   .hero .store-row .btn { white-space: nowrap; }
 }
+
+/* r3: hero mockup type hierarchy. Values lead, card titles follow, chips and axis labels stay small. */
+.overview .ov-card strong { font-weight: 600; }
+.overview .ov-pet strong { font-size: 1.25rem; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; color: var(--ink); }
+.overview .ov-pet small { font-size: .75rem; font-weight: 500; line-height: 1.3; color: var(--text-3); margin-top: 2px; }
+.overview .ov-score-top { align-items: center; }
+.overview .ov-score-top strong,
+.overview .ov-row strong,
+.overview .ov-symptoms strong { font-size: .875rem; font-weight: 600; line-height: 1.3; color: var(--ink); }
+.overview .ov-score-top b,
+.overview .big-weight { font-size: 1.5rem; font-weight: 700; line-height: 1.1; letter-spacing: -.02em; color: var(--ink); }
+.overview .big-weight { margin-top: 8px; }
+.overview .score-legend { font-size: .75rem; font-weight: 500; color: var(--text-3); }
+.overview .delta { font-size: .75rem; font-weight: 600; padding: 2px 7px; }
+.overview .pill-action { font-size: .75rem; font-weight: 600; padding: 5px 10px; }
+.overview .ov-needs .rem strong { font-size: .9375rem; font-weight: 700; line-height: 1.3; }
+.overview .ov-needs .rem small { font-size: .75rem; font-weight: 500; color: var(--text-3); }
+.overview .ov-needs .rem em { font-size: .8125rem; font-weight: 600; }
+.overview .ov-symptoms small { font-size: .75rem; font-weight: 500; color: var(--text-3); }
+
+/* r3: Weight chart labels live in HTML, so they keep a fixed CSS size instead of scaling with the SVG viewBox. */
+.wt-chart { margin-top: 10px; width: min(100%, 360px); }
+.wt-body { display: flex; align-items: stretch; gap: 8px; width: 100%; }
+.wt-y { position: relative; flex: 0 0 24px; width: 24px; }
+.wt-y span { position: absolute; left: 0; font-size: .6875rem; font-weight: 500; line-height: 1; color: var(--text-3); white-space: nowrap; }
+.wt-hi { top: 5.357%; transform: translateY(-50%); }
+.wt-lo { top: 94.643%; transform: translateY(-50%); }
+.overview .wt-body .chart-sm { flex: 1 1 auto; width: auto; min-width: 0; height: auto; margin-top: 0; aspect-ratio: 262 / 56; overflow: visible; }
+.wt-x { display: flex; justify-content: space-between; width: calc(100% - 32px); margin: 6px 0 0 32px; font-size: .6875rem; font-weight: 500; line-height: 1.2; color: var(--text-3); }
+
+/* r3: 02 Record weight chart. Labels moved to HTML so they keep a fixed CSS size; value leads, chips stay small. */
+.inset-chart .chart-head { align-items: center; }
+.inset-chart .chart-head b { font-size: 1.5rem; font-weight: 700; line-height: 1.1; letter-spacing: -.02em; color: var(--ink); }
+.inset-chart .chart-head .delta { font-size: .75rem; font-weight: 600; padding: 2px 7px; }
+.inset-chart .chart-head .who { font-size: .75rem; font-weight: 500; color: var(--text-3); }
+.rw-chart { margin-top: 10px; width: min(100%, 530px); }
+.rw-body { display: flex; align-items: stretch; gap: 8px; width: 100%; }
+.rw-y { position: relative; flex: 0 0 24px; width: 24px; }
+.rw-y span { position: absolute; left: 0; font-size: .6875rem; font-weight: 500; line-height: 1; color: var(--text-3); white-space: nowrap; }
+.rw-hi { top: 4.286%; transform: translateY(-50%); }
+.rw-lo { top: 95.714%; transform: translateY(-50%); }
+.inset-chart .rw-body .chart { flex: 1 1 auto; width: auto; min-width: 0; height: auto; margin-top: 0; aspect-ratio: 472 / 70; overflow: visible; }
+.rw-x { display: flex; justify-content: space-between; width: calc(100% - 32px); margin: 6px 0 0 32px; font-size: .6875rem; font-weight: 500; line-height: 1.2; color: var(--text-3); }

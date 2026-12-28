@@ -90,17 +90,19 @@
           <div class="ov-card ov-weight">
             <div class="ov-row"><strong>Weight</strong><span class="delta">+0.4 kg</span><span class="pill-action">+ Log weight</span></div>
             <p class="big-weight">21.0 kg</p>
-            <svg class="chart chart-sm" viewBox="0 0 300 92" >
-              <text x="0" y="16">21.5</text>
-              <text x="0" y="66">20.0</text>
-              <line x1="34" y1="12" x2="296" y2="12" class="grid"/>
-              <line x1="34" y1="62" x2="296" y2="62" class="grid"/>
-              <polyline points="46,52 92,40 138,34 184,46 230,32 286,32" class="trend"/>
-              <circle cx="46" cy="52" r="4" class="pt"/><circle cx="92" cy="40" r="4" class="pt"/><circle cx="138" cy="34" r="4" class="pt"/><circle cx="184" cy="46" r="4" class="pt"/><circle cx="230" cy="32" r="4" class="pt"/>
-              <circle cx="286" cy="32" r="5.5" class="pt-end"/>
-              <text x="40" y="88">Jul</text>
-              <text x="276" y="88">Dec</text>
-            </svg>
+            <div class="wt-chart">
+              <div class="wt-body">
+                <div class="wt-y"><span class="wt-hi">21.5</span><span class="wt-lo">20.0</span></div>
+                <svg class="chart chart-sm" viewBox="0 0 262 56" preserveAspectRatio="xMidYMid meet">
+                  <line x1="0" y1="3" x2="262" y2="3" class="grid"/>
+                  <line x1="0" y1="53" x2="262" y2="53" class="grid"/>
+                  <polyline points="12,43 58,31 104,25 150,37 196,23 252,23" class="trend"/>
+                  <circle cx="12" cy="43" r="4" class="pt"/><circle cx="58" cy="31" r="4" class="pt"/><circle cx="104" cy="25" r="4" class="pt"/><circle cx="150" cy="37" r="4" class="pt"/><circle cx="196" cy="23" r="4" class="pt"/>
+                  <circle cx="252" cy="23" r="5.5" class="pt-end"/>
+                </svg>
+              </div>
+              <div class="wt-x"><span>Jul</span><span>Dec</span></div>
+            </div>
           </div>
           <div class="ov-card ov-needs">
             <div class="ov-row"><strong>Needs attention</strong><span class="pill-action">+ Reminder</span></div>
@@ -149,7 +151,7 @@
         <div class="remember-visual" aria-hidden="true">
           <div class="switcher">
             <span class="pet-pill is-active"><img class="avatar avatar-xs" src="/assets/spark/winston-illus-96.webp" width="96" height="96" alt="">Winston</span>
-            <span class="pet-pill"><img class="avatar avatar-xs" src="/assets/spark/cleo-face-64.webp" width="64" height="64" alt="">Cleo</span>
+            <span class="pet-pill"><img class="avatar avatar-xs" src="/assets/spark/cleo-illus-96.webp" width="96" height="96" alt="">Cleo</span>
           </div>
           <div class="rem rem-overdue"><span><strong>Deworming</strong><small>Was due 18 Oct · every 2 months</small></span><em>Overdue</em></div>
           <div class="rem rem-today"><span><strong>Flea/tick treatment</strong><small>Today, 19:00 · monthly</small></span><em>Today</em></div>
@@ -195,18 +197,20 @@
           <p class="body">Log each weight in kg with the date and an optional note. See how it changes on a trend chart, and add the weight history to the summary you share with your vet.</p>
           <div class="inset inset-chart" aria-hidden="true">
             <div class="chart-head"><b>21.0 kg</b><span class="delta">+0.4 kg · 6 mo</span><span class="who">Winston</span></div>
-            <svg class="chart" viewBox="0 0 520 120">
-              <text x="0" y="22">21.5</text>
-              <text x="0" y="86">20.0</text>
-              <line x1="40" y1="16" x2="512" y2="16" class="grid"/>
-              <line x1="40" y1="80" x2="512" y2="80" class="grid"/>
-              <polygon points="54,66 142,50 232,42 322,58 412,40 500,40 500,80 54,80" class="trend-fill"/>
-              <polyline points="54,66 142,50 232,42 322,58 412,40 500,40" class="trend"/>
-              <circle cx="54" cy="66" r="4.5" class="pt"/><circle cx="142" cy="50" r="4.5" class="pt"/><circle cx="232" cy="42" r="4.5" class="pt"/><circle cx="322" cy="58" r="4.5" class="pt"/><circle cx="412" cy="40" r="4.5" class="pt"/>
-              <circle cx="500" cy="40" r="6" class="pt-end"/>
-              <text x="46" y="112">Jul</text>
-              <text x="486" y="112">Dec</text>
-            </svg>
+            <div class="rw-chart">
+              <div class="rw-body">
+                <div class="rw-y"><span class="rw-hi">21.5</span><span class="rw-lo">20.0</span></div>
+                <svg class="chart" viewBox="0 0 472 70" preserveAspectRatio="xMidYMid meet">
+                  <line x1="0" y1="3" x2="472" y2="3" class="grid"/>
+                  <line x1="0" y1="67" x2="472" y2="67" class="grid"/>
+                  <polygon points="14,53 102,37 192,29 282,45 372,27 460,27 460,67 14,67" class="trend-fill"/>
+                  <polyline points="14,53 102,37 192,29 282,45 372,27 460,27" class="trend"/>
+                  <circle cx="14" cy="53" r="4.5" class="pt"/><circle cx="102" cy="37" r="4.5" class="pt"/><circle cx="192" cy="29" r="4.5" class="pt"/><circle cx="282" cy="45" r="4.5" class="pt"/><circle cx="372" cy="27" r="4.5" class="pt"/>
+                  <circle cx="460" cy="27" r="6" class="pt-end"/>
+                </svg>
+              </div>
+              <div class="rw-x"><span>Jul</span><span>Dec</span></div>
+            </div>
           </div>
         </article>
       </div>
